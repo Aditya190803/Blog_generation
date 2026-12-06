@@ -1,8 +1,8 @@
-uvicorn
-langchain
-python-box
-streamlit
-langchain-groq
-langchain_community
-python-dotenv
-google-generativeai
+uvicorn==0.55.0
+langchain==1.5.2
+python-box==8.0.1
+streamlit==1.68.0
+langchain-groq==1.2.1
+langchain-community==0.4.2
+python-dotenv==1.2.4
+google-generativeai==0.8.6
