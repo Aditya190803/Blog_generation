@@ -1,26 +1,23 @@
 import streamlit as st
-import google.generativeai as genai
-import os
+from google import genai
 
-# Configure the API key
-genai.configure(api_key=st.secrets["GOOGLE_API_KEY"])
+MODEL = "gemini-3.8-flash"
 
-# Cache the generative model initialization
+# Cache the Gemini client
 @st.cache_resource
-def get_model():
-    return genai.GenerativeModel('gemini-1.5-pro')
+def get_client():
+    return genai.Client(api_key=st.secrets["GOOGLE_API_KEY"])
 
 # Cache the generated content based on the input parameters
 @st.cache_data
 def generate_content(topics, content_length):
-    model = get_model()
+    client = get_client()
     prompt = f"Generate content related to {topics} with a length of {content_length} words in English."
     
     try:
-        response = model.generate_content(prompt)
-        # Ensure the response has parts and the first part has text
-        if response.parts and len(response.parts) > 0 and hasattr(response.parts[0], 'text'):
-            generated_content = response.parts[0].text
+        response = client.models.generate_content(model=MODEL, contents=prompt)
+        if response.text:
+            generated_content = response.text
         else:
             generated_content = "Error: No content generated or response format unexpected."
     except Exception as e:
