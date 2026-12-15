@@ -1,5 +1,8 @@
 # Blog Writer
 
+> [!NOTE]
+> **This project is archived.** It got a final update in December 2026 and is no longer maintained. The code stays here, read-only, for reference.
+
 Blog Writer is a Streamlit-based web application that generates blog using the Gemini LLM API. Users can input a topic and specify the content length to generate relevant content in English.
 
 ## Features
